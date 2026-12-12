@@ -9,7 +9,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachPointer
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -414,7 +414,7 @@ fun TracingScreen(
                         .clipToBounds()
                         .onSizeChanged { canvasSize = it }
                         .pointerInput(currentLetter.symbol, language) {
-                            awaitEachPointer {
+                            awaitEachGesture {
                                 val down = awaitFirstDown(requireUnconsumed = false)
                                 val currentPoints = mutableListOf(down.position)
                                 activeStroke = currentPoints.toList()
