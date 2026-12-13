@@ -60,6 +60,18 @@ class PronunciationManager(
         )
     }
 
+    fun speakFeedback(language: LearningLanguage, message: String) {
+        if (!isInitialized || message.isBlank()) return
+        currentLanguage = language
+        applyLanguage(language)
+        tts?.speak(
+            message,
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            "feedback_${language.id}_${System.currentTimeMillis()}"
+        )
+    }
+
     fun openInstallTtsData() {
         val intent = Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
