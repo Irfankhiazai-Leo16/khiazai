@@ -172,6 +172,11 @@ fun TracingScreen(
                 userPreferences.markLetterCompleted(letterSnapshot.language, letterSnapshot.symbol)
                 completedSymbols = userPreferences.getCompletedLetters(letterSnapshot.language)
                 pronunciationManager.speakLetter(letterSnapshot)
+            } else if (!result.isMatched && result.feedbackType != TraceFeedbackType.IDLE) {
+                pronunciationManager.speakFeedback(
+                    language = letterSnapshot.language,
+                    message = spokenTryAgainMessage(letterSnapshot.language, result.feedbackType)
+                )
             }
         }
     }
@@ -729,4 +734,21 @@ private fun listenLabel(language: LearningLanguage): String = when (language) {
     LearningLanguage.ENGLISH -> "Listen"
     LearningLanguage.URDU -> "سنیں"
     LearningLanguage.ARABIC -> "استمع"
+}
+
+private fun spokenTryAgainMessage(
+    language: LearningLanguage,
+    feedbackType: TraceFeedbackType
+): String = when (feedbackType) {
+    TraceFeedbackType.OUTSIDE_LINES -> when (language) {
+        LearningLanguage.ENGLISH -> "Try again, stay closer to the lines"
+        LearningLanguage.URDU -> "دوبارہ کوشش کریں، لکیروں کے قریب لکھیں"
+        LearningLanguage.ARABIC -> "حاول مرة أخرى، التزم بالخطوط"
+    }
+    TraceFeedbackType.TOO_SHORT, TraceFeedbackType.ALMOST_THERE -> when (language) {
+        LearningLanguage.ENGLISH -> "Try again, finish the whole letter"
+        LearningLanguage.URDU -> "دوبارہ کوشش کریں، پورا حرف مکمل کریں"
+        LearningLanguage.ARABIC -> "حاول مرة أخرى، أكمل الحرف"
+    }
+    else -> ""
 }
