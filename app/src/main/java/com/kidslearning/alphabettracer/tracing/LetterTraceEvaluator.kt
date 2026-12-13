@@ -43,9 +43,9 @@ data class GlyphLayout(
 object LetterTraceEvaluator {
 
     private const val EVAL_SIZE = 200
-    private const val MIN_USER_PIXELS = 80
-    private const val REQUIRED_COVERAGE = 0.64f
-    private const val REQUIRED_PRECISION = 0.45f
+    private const val MIN_USER_PIXELS = 70
+    private const val REQUIRED_COVERAGE = 0.52f
+    private const val REQUIRED_PRECISION = 0.40f
 
     fun buildGlyphLayout(
         symbol: String,
