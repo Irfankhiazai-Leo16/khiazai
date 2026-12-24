@@ -44,9 +44,10 @@ class MainActivity : ComponentActivity() {
 }
 
 private object Routes {
-    const val SIGN_UP = "signup"
     const val LANGUAGES = "languages"
+    const val SIGN_UP = "signup/{languageId}"
     const val TRACING = "tracing/{languageId}"
+    fun signUpRoute(language: LearningLanguage): String = "signup/${language.id}"
     fun tracingRoute(language: LearningLanguage): String = "tracing/${language.id}"
 }
 
@@ -55,34 +56,39 @@ private fun AlphabetTracerApp() {
     val context = LocalContext.current
     val userPreferences = remember { UserPreferences(context) }
     val navController = rememberNavController()
-    val startDestination = remember {
-        if (userPreferences.isLoggedIn()) Routes.LANGUAGES else Routes.SIGN_UP
-    }
 
     NavHost(
         navController = navController,
-        startDestination = startDestination
+        startDestination = Routes.LANGUAGES
     ) {
-        composable(Routes.SIGN_UP) {
-            SignUpScreen(
-                userPreferences = userPreferences,
-                onAuthSuccess = {
-                    navController.navigate(Routes.LANGUAGES) {
-                        popUpTo(Routes.SIGN_UP) { inclusive = true }
-                    }
-                }
-            )
-        }
-
         composable(Routes.LANGUAGES) {
             LanguageSelectionScreen(
                 userPreferences = userPreferences,
                 onSelectLanguage = { language ->
-                    navController.navigate(Routes.tracingRoute(language))
+                    if (userPreferences.isLoggedIn()) {
+                        navController.navigate(Routes.tracingRoute(language))
+                    } else {
+                        navController.navigate(Routes.signUpRoute(language))
+                    }
                 },
                 onLogout = {
-                    navController.navigate(Routes.SIGN_UP) {
-                        popUpTo(Routes.LANGUAGES) { inclusive = true }
+                    // Stay on clean welcome page after logout
+                }
+            )
+        }
+
+        composable(
+            route = Routes.SIGN_UP,
+            arguments = listOf(navArgument("languageId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val language = LearningLanguage.fromId(backStackEntry.arguments?.getString("languageId"))
+            SignUpScreen(
+                language = language,
+                userPreferences = userPreferences,
+                onBack = { navController.popBackStack() },
+                onAuthSuccess = {
+                    navController.navigate(Routes.tracingRoute(language)) {
+                        popUpTo(Routes.SIGN_UP) { inclusive = true }
                     }
                 }
             )
