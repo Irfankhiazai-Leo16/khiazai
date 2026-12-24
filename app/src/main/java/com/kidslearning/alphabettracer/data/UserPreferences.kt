@@ -63,6 +63,13 @@ class UserPreferences(context: Context) {
         prefs.edit().putBoolean(KEY_IS_LOGGED_IN, false).apply()
     }
 
+    fun setSelectedLanguage(language: LearningLanguage) {
+        prefs.edit().putString(KEY_SELECTED_LANGUAGE, language.id).apply()
+    }
+
+    fun getSelectedLanguage(): LearningLanguage =
+        LearningLanguage.fromId(prefs.getString(KEY_SELECTED_LANGUAGE, null))
+
     fun markLetterCompleted(language: LearningLanguage, symbol: String) {
         val key = completedKey(language)
         val updated = getCompletedLetters(language).toMutableSet().apply { add(symbol) }
@@ -87,5 +94,6 @@ class UserPreferences(context: Context) {
         const val KEY_USERNAME = "username"
         const val KEY_PASSWORD_HASH = "password_hash"
         const val KEY_IS_LOGGED_IN = "is_logged_in"
+        const val KEY_SELECTED_LANGUAGE = "selected_language"
     }
 }
