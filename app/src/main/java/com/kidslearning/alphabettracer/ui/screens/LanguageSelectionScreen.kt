@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -130,31 +131,26 @@ fun LanguageSelectionScreen(
                 ) {
                     Text(
                         text = "“Every letter you teach a child opens a doorway to a brighter world.”",
-                        fontSize = 15.sp,
+                        fontSize = 16.sp,
+                        fontFamily = FontFamily.Serif,
                         fontStyle = FontStyle.Italic,
                         fontWeight = FontWeight.SemiBold,
                         color = TextDark,
                         textAlign = TextAlign.Center,
-                        lineHeight = 21.sp
+                        lineHeight = 22.sp
                     )
                     Text(
                         text = "اپنے بچوں کو محبت اور خوشی سے زبان سکھائیں",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily.SansSerif,
+                        fontWeight = FontWeight.SemiBold,
                         color = PrimaryBlue,
                         textAlign = TextAlign.Center
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(2.dp))
-
-            Text(
-                text = "Select Your Language",
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextDark
-            )
+            Spacer(modifier = Modifier.height(4.dp))
 
             Box(modifier = Modifier.fillMaxWidth()) {
                 Button(
